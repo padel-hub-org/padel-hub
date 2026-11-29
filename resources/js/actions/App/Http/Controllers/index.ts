@@ -7,6 +7,7 @@ import EventPlayerController from './EventPlayerController'
 import EventSettingController from './EventSettingController'
 import EventGameController from './EventGameController'
 import EventLeaderboardController from './EventLeaderboardController'
+import EventDisplayController from './EventDisplayController'
 
 const Controllers = {
     HomeController: Object.assign(HomeController, HomeController),
@@ -18,6 +19,7 @@ const Controllers = {
     EventSettingController: Object.assign(EventSettingController, EventSettingController),
     EventGameController: Object.assign(EventGameController, EventGameController),
     EventLeaderboardController: Object.assign(EventLeaderboardController, EventLeaderboardController),
+    EventDisplayController: Object.assign(EventDisplayController, EventDisplayController),
 }
 
 export default Controllers

@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CourtController;
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\EventDisplayController;
 use App\Http\Controllers\EventGameController;
 use App\Http\Controllers\EventLeaderboardController;
 use App\Http\Controllers\EventPlayerController;
@@ -29,6 +30,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('events.settings', EventSettingController::class)->only('index');
     Route::resource('events.games', EventGameController::class)->only('index', 'store', 'update');
     Route::resource('events.leaderboard', EventLeaderboardController::class)->only('index');
+    Route::resource('events.display', EventDisplayController::class)->only('index');
 
     Route::name('logout')->post('/logout', [AuthController::class, 'logout']);
 });

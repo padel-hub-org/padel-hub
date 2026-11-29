@@ -7,15 +7,22 @@
     import type { GamePlayer } from "@/types/GamePlayer";
 
     interface Props {
+        readOnly?: boolean;
         game: Game;
         event: Event;
-        getEventRatingChange: (playerId: number) => number;
-        showRatings: boolean;
+        getEventRatingChange?: (playerId: number) => number;
+        showRatings?: boolean;
         courtName: string | null;
     }
 
-    const { game, event, getEventRatingChange, showRatings, courtName }: Props =
-        $props();
+    const {
+        readOnly = false,
+        game,
+        event,
+        getEventRatingChange,
+        showRatings = false,
+        courtName,
+    }: Props = $props();
 
     let dialogOpen = $state(false);
 
@@ -52,10 +59,10 @@
     });
 
     const getEventRatingString = (player: GamePlayer) => {
-        let ratingChange = getEventRatingChange(player.id);
-        let ratingChangeString = ratingChange.toString();
+        let ratingChange = getEventRatingChange?.(player.id);
+        let ratingChangeString = ratingChange?.toString();
 
-        if (ratingChange > 0) {
+        if (ratingChange != null && ratingChange > 0) {
             ratingChangeString = `+${ratingChange}`;
         }
 
@@ -70,7 +77,7 @@
 </script>
 
 <div class="game" transition:slide={{ duration: 150 }}>
-    <Card.Root onclick={() => (dialogOpen = true)}>
+    <Card.Root onclick={() => (dialogOpen = !readOnly)}>
         <Card.Content class="game-card-content">
             <div class="game-content">
                 {#each team1 as player, i (player.id)}
