@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\EventDisplayController::index
-* @see app/Http/Controllers/EventDisplayController.php:18
+* @see app/Http/Controllers/EventDisplayController.php:19
 * @route '/events/{event}/display'
 */
 export const index = (args: { event: number | { id: number } } | [event: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ index.definition = {
 
 /**
 * @see \App\Http\Controllers\EventDisplayController::index
-* @see app/Http/Controllers/EventDisplayController.php:18
+* @see app/Http/Controllers/EventDisplayController.php:19
 * @route '/events/{event}/display'
 */
 index.url = (args: { event: number | { id: number } } | [event: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -49,7 +49,7 @@ index.url = (args: { event: number | { id: number } } | [event: number | { id: n
 
 /**
 * @see \App\Http\Controllers\EventDisplayController::index
-* @see app/Http/Controllers/EventDisplayController.php:18
+* @see app/Http/Controllers/EventDisplayController.php:19
 * @route '/events/{event}/display'
 */
 index.get = (args: { event: number | { id: number } } | [event: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -59,7 +59,7 @@ index.get = (args: { event: number | { id: number } } | [event: number | { id: n
 
 /**
 * @see \App\Http\Controllers\EventDisplayController::index
-* @see app/Http/Controllers/EventDisplayController.php:18
+* @see app/Http/Controllers/EventDisplayController.php:19
 * @route '/events/{event}/display'
 */
 index.head = (args: { event: number | { id: number } } | [event: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({

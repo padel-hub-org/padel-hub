@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\Result;
 use App\Models\Event;
 use App\Models\Game;
+use App\Services\RatingService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Inertia\Inertia;
@@ -17,6 +18,8 @@ class EventDisplayController extends Controller
      */
     public function index(Event $event): Response
     {
+        RatingService::event($event)->ensureInitialRatings();
+
         $maxRound = (int) ($event->games()->max('round') ?? 1);
 
         /** @var Collection<int, Game> $games */
