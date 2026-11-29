@@ -11,6 +11,8 @@
     import EventPlayers from "@/components/events/event-players.svelte";
     import type { Event } from "@/types/Event";
     import dayjs from "dayjs";
+    import Button from "@/lib/components/ui/button/button.svelte";
+    import { index } from "@/routes/events/display";
 
     interface Props {
         event: Event;
@@ -30,4 +32,8 @@
     <EventPlayers {event}></EventPlayers>
 
     <EventDeleteDialog {event}></EventDeleteDialog>
+    <Button href={index(event)} viewTransition>
+        <iconify-icon icon="material-symbols:live-tv"></iconify-icon>
+        Big screen display</Button
+    >
 </div>

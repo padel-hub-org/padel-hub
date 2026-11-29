@@ -3,6 +3,7 @@ import players from './players'
 import settings from './settings'
 import games from './games'
 import leaderboard from './leaderboard'
+import display from './display'
 /**
 * @see \App\Http\Controllers\EventController::index
 * @see app/Http/Controllers/EventController.php:22
@@ -458,6 +459,7 @@ const events = {
     settings: Object.assign(settings, settings),
     games: Object.assign(games, games),
     leaderboard: Object.assign(leaderboard, leaderboard),
+    display: Object.assign(display, display),
 }
 
 export default events
