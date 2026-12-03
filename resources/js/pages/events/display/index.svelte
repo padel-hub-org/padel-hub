@@ -12,7 +12,7 @@
     import Leaderboard from "@/components/leaderboard/leaderboard.svelte";
     import { usePoll } from "@inertiajs/svelte";
 
-    usePoll(1000);
+    usePoll(2000);
 
     interface Props {
         games: Game[];
@@ -128,11 +128,13 @@
         }
     }
 
-    .leaderboard {
-        max-height: calc(100vh - 2rem);
-        column-count: 2;
-        column-gap: 2rem;
-        overflow-y: auto;
+    @media (min-width: 768px) {
+        .leaderboard {
+            max-height: calc(100vh - 2rem);
+            column-count: 2;
+            column-gap: 2rem;
+            overflow-y: auto;
+        }
     }
 
     .players p:not(:last-child)::after {

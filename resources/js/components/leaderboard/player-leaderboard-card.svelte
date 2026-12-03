@@ -45,6 +45,7 @@
         padding: 1rem 1.5rem;
         border-radius: var(--radius);
         margin-bottom: 1rem;
+        break-inside: avoid;
     }
 
     .card.gold-color {

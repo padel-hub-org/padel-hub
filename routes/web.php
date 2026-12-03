@@ -20,6 +20,8 @@ Route::middleware('guest')->group(function () {
     Route::get('/auth/google/callback', [AuthController::class, 'handleGoogleCallback']);
 });
 
+Route::resource('events.display', EventDisplayController::class)->only('index');
+
 Route::middleware('auth')->group(function () {
     Route::resource('players', PlayerController::class);
     Route::resource('events', EventController::class);
@@ -30,7 +32,6 @@ Route::middleware('auth')->group(function () {
     Route::resource('events.settings', EventSettingController::class)->only('index');
     Route::resource('events.games', EventGameController::class)->only('index', 'store', 'update');
     Route::resource('events.leaderboard', EventLeaderboardController::class)->only('index');
-    Route::resource('events.display', EventDisplayController::class)->only('index');
 
     Route::name('logout')->post('/logout', [AuthController::class, 'logout']);
 });
