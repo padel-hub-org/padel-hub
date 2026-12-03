@@ -38,7 +38,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 * @see app/Http/Controllers/CourtController.php:16
 * @route '/courts/{court}'
 */
-export const update = (args: { court: number | { id: number } } | [court: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+export const update = (args: { court: string | number | { id: string | number } } | [court: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
     url: update.url(args, options),
     method: 'put',
 })
@@ -53,7 +53,7 @@ update.definition = {
 * @see app/Http/Controllers/CourtController.php:16
 * @route '/courts/{court}'
 */
-update.url = (args: { court: number | { id: number } } | [court: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+update.url = (args: { court: string | number | { id: string | number } } | [court: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { court: args }
     }
@@ -86,7 +86,7 @@ update.url = (args: { court: number | { id: number } } | [court: number | { id: 
 * @see app/Http/Controllers/CourtController.php:16
 * @route '/courts/{court}'
 */
-update.put = (args: { court: number | { id: number } } | [court: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+update.put = (args: { court: string | number | { id: string | number } } | [court: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
     url: update.url(args, options),
     method: 'put',
 })
@@ -96,7 +96,7 @@ update.put = (args: { court: number | { id: number } } | [court: number | { id: 
 * @see app/Http/Controllers/CourtController.php:16
 * @route '/courts/{court}'
 */
-update.patch = (args: { court: number | { id: number } } | [court: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
+update.patch = (args: { court: string | number | { id: string | number } } | [court: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
     url: update.url(args, options),
     method: 'patch',
 })
@@ -106,7 +106,7 @@ update.patch = (args: { court: number | { id: number } } | [court: number | { id
 * @see app/Http/Controllers/CourtController.php:36
 * @route '/courts/{court}'
 */
-export const destroy = (args: { court: number | { id: number } } | [court: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+export const destroy = (args: { court: string | number | { id: string | number } } | [court: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroy.url(args, options),
     method: 'delete',
 })
@@ -121,7 +121,7 @@ destroy.definition = {
 * @see app/Http/Controllers/CourtController.php:36
 * @route '/courts/{court}'
 */
-destroy.url = (args: { court: number | { id: number } } | [court: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+destroy.url = (args: { court: string | number | { id: string | number } } | [court: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { court: args }
     }
@@ -154,7 +154,7 @@ destroy.url = (args: { court: number | { id: number } } | [court: number | { id:
 * @see app/Http/Controllers/CourtController.php:36
 * @route '/courts/{court}'
 */
-destroy.delete = (args: { court: number | { id: number } } | [court: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+destroy.delete = (args: { court: string | number | { id: string | number } } | [court: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroy.url(args, options),
     method: 'delete',
 })

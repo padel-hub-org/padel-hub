@@ -1,9 +1,9 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../wayfinder'
+import display from './display'
 import players from './players'
 import settings from './settings'
 import games from './games'
 import leaderboard from './leaderboard'
-import display from './display'
 /**
 * @see \App\Http\Controllers\EventController::index
 * @see app/Http/Controllers/EventController.php:22
@@ -447,6 +447,7 @@ endEvent.put = (args: { event: number | { id: number } } | [event: number | { id
 })
 
 const events = {
+    display: Object.assign(display, display),
     index: Object.assign(index, index),
     create: Object.assign(create, create),
     store: Object.assign(store, store),
@@ -459,7 +460,6 @@ const events = {
     settings: Object.assign(settings, settings),
     games: Object.assign(games, games),
     leaderboard: Object.assign(leaderboard, leaderboard),
-    display: Object.assign(display, display),
 }
 
 export default events
